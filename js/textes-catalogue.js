@@ -6883,7 +6883,7 @@
       "type": "current",
       "term": "Existence précède l’essence",
       "badge": "courant philosophique",
-      "href": "/textes/philosophie/boussole/#courant-existentialisme",
+      "href": "/textes/philosophie/boussole/?dict=Existentialisme",
       "definition": "Il n’existe pas de nature humaine donnée une fois pour toutes avant les individus : chacun devient ce qu’il est à travers son existence."
     },
     {

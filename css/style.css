@@ -2621,3 +2621,11 @@ body.site-search-open { overflow:hidden; }
 :root[data-site-theme="dark"] .navbar .nav-header-actions .nav-tools-icon{color:#eeeaf6}
 @media(max-width:420px){.navbar.ph-minimal-ready .nav-header-actions .nav-tools-icon{width:32px;min-width:32px;flex-basis:32px;height:36px;min-height:36px}}
 @media(max-width:360px){.navbar.ph-minimal-ready .nav-header-actions .nav-tools-icon{width:30px;min-width:30px;flex-basis:30px}}
+
+/* Retour d’envoi du formulaire, visible à proximité du bouton. */
+.contact-send-status { margin: 12px 0 0; padding: 12px 14px; border: 1px solid currentColor; border-radius: 12px; font-size: .9rem; line-height: 1.5; }
+.contact-send-status[hidden] { display: none; }
+.contact-send-status[data-state="success"] { color: #166534; background: rgba(34,197,94,.08); }
+.contact-send-status[data-state="error"] { color: #9f1239; background: rgba(244,63,94,.07); }
+:root[data-site-theme="dark"] .contact-send-status[data-state="success"] { color: #86efac; }
+:root[data-site-theme="dark"] .contact-send-status[data-state="error"] { color: #fda4af; }

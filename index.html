@@ -23,7 +23,7 @@
   <meta property="og:site_name" content="Philosophal">
 
   <link rel="preload" href="assets/fonts/InterVariable-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/style.css?v=20261022-v39">
+  <link rel="stylesheet" href="css/style.css?v=20261203-v54.22">
 
   
   
@@ -222,7 +222,7 @@
       et les
       <a
         class="info-tooltip info-tooltip-link"
-        href="/textes/philosophie/boussole/#chronologie"
+        href="/textes/philosophie/boussole/#dictionnaire"
         data-tooltip="Le programme prévoit une liste d’auteurs de référence, de l’Antiquité à aujourd’hui, mobilisés pour éclairer les notions et les problèmes."
       >
         auteurs
@@ -1199,27 +1199,6 @@
           <p class="contact-alert__text">Je vous répondrai dans les plus brefs délais.</p>
         </div>
 
-        <div
-          id="contact-error-alert"
-          class="contact-alert contact-alert--error hidden"
-          role="alert"
-          aria-live="assertive"
-        >
-          <p class="contact-alert__title">Une erreur s’est produite</p>
-          <p class="contact-alert__text">
-            Vous pouvez aussi me contacter directement par e-mail.
-          </p>
-          <p class="contact-alert__actions">
-            <span
-              class="protected-content"
-              data-encoded="|]pOoYpfpEnes{Jek]qekopfy{p]"
-              data-content-type="email"
-            >
-              <button type="button" class="contact-alert__link protected-trigger" aria-expanded="false">afficher l’e-mail</button>
-            </span>
-          </p>
-        </div>
-
         <form
           id="contact-form"
           name="contact"
@@ -1324,6 +1303,28 @@
             </button>
           </div>
 
+          <p id="contact-send-status" class="contact-send-status" role="status" aria-live="polite" aria-atomic="true" hidden></p>
+        <div
+          id="contact-error-alert"
+          class="contact-alert contact-alert--error hidden"
+          role="alert"
+          aria-live="assertive"
+        >
+          <p class="contact-alert__title">Envoi non confirmé</p>
+          <p class="contact-alert__text">
+            Vous pouvez aussi me contacter directement par e-mail.
+          </p>
+          <p class="contact-alert__actions">
+            <span
+              class="protected-content"
+              data-encoded="|]pOoYpfpEnes{Jek]qekopfy{p]"
+              data-content-type="email"
+            >
+              <button type="button" class="contact-alert__link protected-trigger" aria-expanded="false">afficher l’e-mail</button>
+            </span>
+          </p>
+        </div>
+
           <p class="contact-response-time">
             Je vous réponds dans un délai de 48 heures.
           </p></form>
@@ -1413,7 +1414,7 @@
 
 <script src="js/script.js?v=20261025-v54.8" defer></script>
 <script src="js/protected-phone.js?v=20261022-v39" defer></script>
-<script src="js/contact-form.js?v=20261203-v54.21" defer></script>
+<script src="js/contact-form.js?v=20261203-v54.22" defer></script>
 
 <script type="application/ld+json">
 {

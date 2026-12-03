@@ -15,7 +15,7 @@ import argparse
 from series_calendar import paris_day, public_episode
 
 ROOT = Path(__file__).resolve().parents[1]
-RELEASE = '20261203-v54.21'
+RELEASE = '20261203-v54.22'
 SERIES_URL = '/series/philosophie-de-l-amour/'
 parser = argparse.ArgumentParser(description='Générer les pages selon le jour de publication à Paris.')
 parser.add_argument('--as-of', help='Date/instant simulé, uniquement vers un répertoire de test.')
@@ -94,7 +94,7 @@ def page(title, description, url, content, schema):
   <script src="/js/site-theme.js?v=20261022-v39"></script>
   <script src="/js/private-access.js?v={RELEASE}"></script>
   <script type="application/ld+json">{json.dumps(schema, ensure_ascii=False).replace('<', r'\u003c')}</script>
-<script src="/js/analytics.js?v=20261203-v54.21" defer></script>
+<script src="/js/analytics.js?v=20261203-v54.22" defer></script>
 </head>
 <body id="top" class="series-page" data-series-calendar data-series-as-of="{TODAY.isoformat()}">
   <a class="series-skip" href="#contenu">Aller au contenu</a>

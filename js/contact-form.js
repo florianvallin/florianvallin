@@ -17,7 +17,17 @@ document.addEventListener("DOMContentLoaded", function () {
   const prestationInput = document.getElementById("prestation");
   const messageInput = document.getElementById("message");
 
+  const status = document.getElementById("contact-send-status");
   let popupTimer = null;
+  let sending = false;
+  let confirmed = false;
+
+  function setStatus(text, kind) {
+    if (!status) return;
+    status.textContent = text;
+    status.dataset.state = kind;
+    status.hidden = !text;
+  }
 
   // Désactive les bulles natives du navigateur afin d'utiliser une validation cohérente avec le site.
   form.noValidate = true;
@@ -159,36 +169,91 @@ document.addEventListener("DOMContentLoaded", function () {
     submitSpinner.classList.toggle("is-visible", loading);
   }
 
-  function submitForm(event) {
+  async function submitForm(event) {
+    event.preventDefault();
+    if (sending || confirmed) return;
     hidePopup();
+    successAlert?.classList.add("hidden");
+    errorAlert?.classList.add("hidden");
+    setStatus("", "");
     const validation = validateForm();
     if (!validation.valid) {
-      event.preventDefault();
       showPopup("error", "Informations à vérifier", validation.missing, 6500);
       validation.firstInvalid?.focus();
       return;
     }
     if (messageInput.value.length > 10000) {
-      event.preventDefault();
       markInvalid(messageInput);
       showPopup("error", "Message trop long", ["Limitez votre message à 10 000 caractères."], 6500);
       messageInput.focus();
       return;
     }
-    // Le navigateur envoie directement les champs en POST HTTPS au relais.
-    // Sa confirmation et son éventuelle vérification anti-spam ne sont pas simulées.
-    if (submitBtn.disabled) { event.preventDefault(); return; }
-    window.dispatchEvent(new Event("philosophal:contact-submitted"));
+    const data = Object.fromEntries(new FormData(form));
+    if (data._honey) {
+      setStatus("Le formulaire n’a pas pu être envoyé. Vérifiez les champs.", "error");
+      return;
+    }
+    delete data._next;
+    const endpoint = new URL(form.action);
+    if (endpoint.origin !== "https://formsubmit.co") {
+      setStatus("Le service de contact est indisponible.", "error");
+      return;
+    }
+    endpoint.pathname = "/ajax" + endpoint.pathname;
+    sending = true;
     setLoading(true);
+    setStatus("Transmission de votre message…", "pending");
+    const controls = Array.from(form.elements).filter(el => el !== submitBtn && !el.disabled && ["INPUT", "SELECT", "TEXTAREA"].includes(el.tagName));
+    controls.forEach(el => { el.disabled = true; });
+    const controller = new AbortController();
+    let timer;
+    try {
+      const request = async () => {
+        const response = await fetch(endpoint.href, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "Accept": "application/json" },
+          body: JSON.stringify(data), credentials: "omit", signal: controller.signal,
+          referrerPolicy: "strict-origin-when-cross-origin"
+        });
+        const result = await response.json();
+        if (!response.ok || !(result.success === true || result.success === "true")) throw new Error("Unconfirmed");
+      };
+      await Promise.race([request(), new Promise((_, reject) => {
+        timer = window.setTimeout(() => { reject(new Error("Timeout")); controller.abort(); }, 15000);
+      })]);
+      confirmed = true;
+      // Ne comptabiliser que l’acceptation explicite du relais, jamais un clic ou une URL.
+      window.dispatchEvent(new Event("philosophal:contact-confirmed"));
+      setStatus("Votre demande a bien été transmise au service de messagerie. Merci !", "success");
+      if (submitText) submitText.textContent = "Message transmis";
+    } catch (error) {
+      setStatus("L’envoi n’a pas pu être confirmé. Votre message est conservé. Il a peut-être déjà été transmis ; évitez de le renvoyer immédiatement. Vous pouvez me contacter directement par e-mail.", "error");
+      errorAlert?.classList.remove("hidden");
+      if (submitText) submitText.textContent = "Réessayer l’envoi";
+    } finally {
+      window.clearTimeout(timer);
+      sending = false;
+      controls.forEach(el => { el.disabled = false; });
+      setLoading(false);
+      if (confirmed && submitBtn) submitBtn.disabled = true;
+    }
   }
   form.addEventListener("submit", submitForm);
-  window.addEventListener("pageshow", () => setLoading(false));
+  // Une modification volontaire après succès permet une nouvelle demande.
+  function allowNewMessage() {
+    if (!confirmed) return;
+    confirmed = false;
+    setLoading(false);
+    if (submitText) submitText.textContent = "Envoyer le message";
+    setStatus("", "");
+  }
+  form.addEventListener("input", allowNewMessage);
+  form.addEventListener("change", allowNewMessage);
   const url = new URL(window.location.href);
   if (url.searchParams.get("contact") === "envoye") {
     url.searchParams.delete("contact");
     window.history.replaceState(null, "", url.pathname + url.search + url.hash);
-    try { const pending = Number(sessionStorage.getItem("ph-contact-pending")); sessionStorage.removeItem("ph-contact-pending"); if (pending && Date.now() - pending < 3600000) window.dispatchEvent(new Event("philosophal:contact-confirmed")); } catch {}
-    showPopup("success", "Demande transmise", ["Merci pour votre message. Je vous répondrai dans les plus brefs délais."], 7000);
+    setStatus("Si vous avez envoyé une demande, vérifiez la confirmation du service de messagerie.", "");
   }
   emailInput?.addEventListener("input", () => clearInvalidState(emailInput));
 

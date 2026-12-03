@@ -29,5 +29,5 @@ assert(contactMarkup.includes('method="POST"')&&contactMarkup.includes('action="
 assert(['email','prestation','offre','offre_choisie','message','_honey','_next'].every(key=>contactMarkup.includes(`name="${key}"`)),'champs de contact transmis au relais');
 assert(contactMarkup.includes('Envoyer le message')&&!contactMarkup.includes('Préparer l’e-mail'),'libellé envoi direct');
 const contactScript=fs.readFileSync(path.join(root,'js/contact-form.js'),'utf8');
-assert(!contactScript.includes('mailto:')&&contactScript.includes('function submitForm(event)'),'envoi natif, sans ouverture de la messagerie');
+assert(!contactScript.includes('mailto:')&&contactScript.includes('async function submitForm(event)'),'envoi AJAX, sans ouverture de la messagerie');
 assert(!contactMarkup.includes('name="_captcha"'),'protection anti-spam du relais conservée');

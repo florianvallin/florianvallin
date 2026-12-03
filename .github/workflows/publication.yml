@@ -16,7 +16,7 @@ jobs:
   verification:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7.0.1
       - name: Générer les épisodes disponibles aujourd’hui
         run: python3 scripts/generer_series.py
       - name: Vérifier le calendrier de publication
@@ -26,6 +26,7 @@ jobs:
           python3 scripts/verifier_site.py --require-node
           node scripts/tests_public.mjs
           node scripts/tests_analytics.mjs
+          node scripts/tests_contact.mjs
           node scripts/tests_navigation.mjs
           node scripts/tests_quality.mjs
           node scripts/test_integrite_textes.mjs
@@ -41,13 +42,13 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/configure-pages@v5
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/configure-pages@v6.0.0
       - name: Préparer la version publique et les archives chiffrées
         run: python3 scripts/preparer_publication.py
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5.0.0
         with:
           path: _site
       - name: Publier la version vérifiée
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5.0.1
