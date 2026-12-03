@@ -85,6 +85,8 @@
     "mediatheque/s4-courses.js",
     "INSTALLER.cmd",
     "installer.ps1",
-    "verification.json"
+    "verification.json",
+    "mediatheque/data.js",
+    "mediatheque/mindmaps-data.js"
   ]
 }

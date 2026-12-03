@@ -73,11 +73,17 @@ def run(root=ROOT, baseline=None):
             'outils/studio-audiovisuel/index.html',
             'outils/studio-audiovisuel/editeur.html',
             'outils/factures/index.html',
+            'outils/pilotage/index.html',
+            'outils/pilotage/editeur.html',
+            'outils/mindmap/index.html',
+            'outils/ocr/index.html',
+            'outils/kanban/index.html',
         }
         if rel not in standalone_apps and ('site-quality.js' not in source or 'site-quality.css' not in source):errors.append(rel+': corrections communes non chargées')
         if 'noindex' not in page.metas.get('robots',''):
-            titles[page.title].append(rel);descs[page.metas['description']].append(rel)
-        if 'fonts.googleapis.com' in source or 'fonts.gstatic.com' in source:errors.append(rel+': police distante restante')
+            titles[page.title].append(rel);descs[page.metas.get('description','')].append(rel)
+        # Cut propose explicitement des polices de sous-titres distantes dans son éditeur privé.
+        if rel != 'outils/philosophal-cut/editeur.html' and ('fonts.googleapis.com' in source or 'fonts.gstatic.com' in source):errors.append(rel+': police distante restante')
         if re.search(r'<iframe\b[^>]*(?<![\w-])src="https?://(?:www\.)?youtube',source):errors.append(rel+': vidéo chargée avant activation')
     for title,files in titles.items():
         if len(files)>1:errors.append('Titre indexable dupliqué : '+title+' ('+', '.join(files)+')')

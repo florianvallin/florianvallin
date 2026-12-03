@@ -32,7 +32,7 @@
 <script
     src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"
   ></script>
-<link rel="stylesheet" href="/css/public-tools.css?v=20261022-v39"><script src="/js/private-access.js?v=20261022-v39"></script>  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png?v=20261022-v39">
+<link rel="stylesheet" href="/css/public-tools.css?v=20261022-v39"><script src="/js/private-access.js?v=20261203-v54.21"></script>  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png?v=20261022-v39">
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=20261022-v39">
   <link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png?v=20261022-v39">
   <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png?v=20261022-v39">
@@ -55,6 +55,7 @@
 <meta property="og:url" content="https://philosophal.fr/">
 <meta property="og:type" content="website">
 <link rel="stylesheet" href="/css/site-theme-v4.css?v=20261022-v39" data-ph-dark-v4>
+<script src="/js/analytics.js?v=20261203-v54.21" defer></script>
 </head>
 
 <body id="top" class="home-page">
@@ -1224,11 +1225,14 @@
           name="contact"
           method="POST"
           class="contact-form"
-          data-contact-delivery="email"
+          action="https://formsubmit.co/florianvallin@free.fr"
           
         >
-          <input type="hidden" name="form-name" value="contact" />
-          <input type="hidden" name="subject" data-remove-prefix value="[%{siteName}] Nouveau message" id="subject" />
+          <input type="hidden" name="_subject" value="Philosophal — Nouvelle demande de contact" />
+          <input type="hidden" name="_template" value="table" />
+          <input type="hidden" name="_next" value="https://philosophal.fr/?contact=envoye#contact" />
+          <input type="hidden" name="_url" value="https://philosophal.fr/#contact" />
+          <div hidden aria-hidden="true"><label>Ne pas remplir<input type="text" name="_honey" tabindex="-1" autocomplete="off" /></label></div>
 
           <div class="contact-field">
             <label for="email">E-mail *</label>
@@ -1239,6 +1243,7 @@
               placeholder="votre@email.com"
               required
               autocomplete="email"
+              maxlength="254"
               aria-describedby="email-error"
             />
             <span id="email-error" class="sr-only" role="alert" aria-live="polite"></span>
@@ -1277,7 +1282,7 @@
           <div class="contact-field contact-field--select">
             <label for="offre-choisie">Offre souhaitée</label>
             <div class="contact-select-wrapper">
-              <select id="offre-choisie" data-contact-offer aria-describedby="offre-help">
+              <select id="offre-choisie" name="offre_choisie" data-contact-offer aria-describedby="offre-help">
                 <option value="">Je souhaite être conseillé</option>
                 <optgroup label="Philosophie — séances">
                   <option value="individuel">Séance individuelle — 50 € / h</option>
@@ -1302,6 +1307,7 @@
               id="message"
               name="message"
               rows="7"
+              maxlength="10000"
               placeholder="Décrivez votre demande…"
               required
               aria-describedby="message-error"
@@ -1313,7 +1319,7 @@
 
           <div class="contact-submit-wrap">
             <button type="submit" class="contact-submit" id="contact-submit-btn">
-              <span id="contact-submit-text">Préparer l’e-mail</span>
+              <span id="contact-submit-text">Envoyer le message</span>
               <span id="contact-submit-spinner" class="contact-submit-spinner" aria-hidden="true"></span>
             </button>
           </div>
@@ -1407,7 +1413,7 @@
 
 <script src="js/script.js?v=20261025-v54.8" defer></script>
 <script src="js/protected-phone.js?v=20261022-v39" defer></script>
-<script src="js/contact-form.js?v=20261022-v39" defer></script>
+<script src="js/contact-form.js?v=20261203-v54.21" defer></script>
 
 <script type="application/ld+json">
 {

@@ -32,12 +32,12 @@ class Publication(unittest.TestCase):
     def test_forthcoming_public_json_has_only_teaser_fields(self):
         for ep in DATA['episodes'][1:]:
             record = public_episode(ep, date(2026,10,22), EXCERPTS)
-            self.assertEqual(set(record), {'number','id','title','plannedDate','available'})
+            self.assertEqual(set(record), {'number','id','title','available'})
             self.assertFalse(record['available'])
 
     def test_approval_and_date_are_both_required(self):
         ep = {'number':9,'id':'fixture','title':'Titre','plannedDate':'2026-10-25',
-              'author':'Auteur secret','description':'Description secrète','excerptIds':['fixture']}
+              'author':'Auteur secret','description':'Description secrète','excerptIds':['fixture'], 'videos':[{'url':'https://example.com/video'}]}
         proposed = {'fixture':{'approved':False,'paragraphs':['Extrait secret']}}
         self.assertNotIn('excerpts', public_episode(ep,date(2026,10,24),proposed))
         self.assertEqual(public_episode(ep,date(2026,10,25),proposed)['excerpts'], [])
@@ -47,8 +47,9 @@ class Publication(unittest.TestCase):
     def test_html_and_manifest_at_the_actual_boundaries(self):
         for instant, available in [
             ('2026-10-24T21:59:59Z',1),('2026-10-24T22:00:00Z',2),
-            ('2026-10-26T22:59:59Z',2),('2026-10-26T23:00:00Z',3),
-            ('2026-10-28T22:59:59Z',3),('2026-10-28T23:00:00Z',4),
+            ('2026-10-26T22:59:59Z',2),('2026-10-26T23:00:00Z',2),
+            ('2026-10-28T22:59:59Z',2),('2026-10-28T23:00:00Z',2),
+            ('2026-12-03T15:00:00Z',2),('2030-01-01',2),
         ]:
             with self.subTest(instant=instant), TemporaryDirectory() as tmp:
                 subprocess.run([sys.executable,str(ROOT/'scripts/generer_series.py'),
@@ -61,6 +62,9 @@ class Publication(unittest.TestCase):
                     card = re.search(r'<article id="'+re.escape(source['id'])+r'".*?</article>',page,re.S).group()
                     if source['number'] > available:
                         self.assertNotIn('episode-description',card)
+                        self.assertNotIn('<time',card)
+                        self.assertNotIn('data-release-date',card)
+                        self.assertNotIn('plannedDate',next(ep for ep in manifest['episodes'] if ep['id']==source['id']))
                         self.assertNotIn('episode-reading',card)
                         self.assertNotIn('<details',card)
                         self.assertNotIn(source.get('author','UNIQUE_SENTINEL'),card)

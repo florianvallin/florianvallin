@@ -124,6 +124,13 @@
     for(const frame of doc.querySelectorAll('iframe[src]')){
       const src=frame.getAttribute('src');if(window.PHILOSOPHAL_QUALITY?.mediaHost(src)){frame.setAttribute('data-external-src',src);frame.removeAttribute('src');}
     }
+    if(path==="/atelier/index.html" && currentRole==="private"){
+      const section=doc.createElement('section');section.setAttribute('aria-label','Statistiques');
+      section.style.cssText='max-width:1100px;margin:18px auto;padding:16px;border:1px solid currentColor;border-radius:12px;display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap';
+      const description=doc.createElement('div');description.innerHTML='<strong>Statistiques de fréquentation</strong><br><small>Umami Cloud · vos visites en session privée sont exclues.</small>';
+      const link=doc.createElement('a');link.href='https://cloud.umami.is/';link.target='_blank';link.rel='noopener noreferrer';link.textContent='Ouvrir les statistiques ↗';
+      section.append(description,link);(doc.querySelector('main')||doc.body).prepend(section);
+    }
     const footer=doc.querySelector('.site-footer');
     if(footer&&!footer.querySelector('.footer-legal-links'))footer.insertAdjacentHTML('beforeend','<nav class="footer-legal-links" aria-label="Informations légales"><a href="'+prefix+'/cgu/">CGU</a><a href="'+prefix+'/confidentialite/">Confidentialité</a></nav>');
     if(path==="/apprendre/creation/index.html"){

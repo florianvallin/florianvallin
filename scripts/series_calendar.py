@@ -29,11 +29,14 @@ def release_day(episode):
 
 def public_episode(episode, today, excerpts):
     """Aucun auteur, description, source, lien vidéo ou extrait avant la date."""
-    available = release_day(episode) <= today
-    public = {key: deepcopy(episode[key]) for key in ('number', 'id', 'title', 'plannedDate') if key in episode}
+    available = bool(episode.get("videos")) and release_day(episode) <= today
+    public = {key: deepcopy(episode[key]) for key in ('number', 'id', 'title') if key in episode}
     public['available'] = available
     if not available:
         return public
+    published_date = episode.get('releaseDate') or episode.get('plannedDate')
+    if published_date:
+        public['plannedDate'] = published_date
     for key in ('author', 'question', 'description', 'videos', 'sources', 'announcedOnly'):
         if key in episode:
             public[key] = deepcopy(episode[key])

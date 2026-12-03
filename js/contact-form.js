@@ -1,5 +1,5 @@
 /**
- * Formulaire de contact (Netlify)
+ * Formulaire de contact (FormSubmit)
  * Validation personnalisée + notifications flottantes accessibles.
  */
 document.addEventListener("DOMContentLoaded", function () {
@@ -16,7 +16,6 @@ document.addEventListener("DOMContentLoaded", function () {
   const emailInput = document.getElementById("email");
   const prestationInput = document.getElementById("prestation");
   const messageInput = document.getElementById("message");
-  const subjectInput = document.getElementById("subject");
 
   let popupTimer = null;
 
@@ -160,89 +159,38 @@ document.addEventListener("DOMContentLoaded", function () {
     submitSpinner.classList.toggle("is-visible", loading);
   }
 
-  async function submitForm(event) {
-    event.preventDefault();
+  function submitForm(event) {
     hidePopup();
-
     const validation = validateForm();
     if (!validation.valid) {
-      showPopup("error", "Informations manquantes", validation.missing, 6500);
+      event.preventDefault();
+      showPopup("error", "Informations à vérifier", validation.missing, 6500);
       validation.firstInvalid?.focus();
       return;
     }
-
-    const recaptchaField = form.querySelector(
-      'textarea[name="g-recaptcha-response"], input[name="g-recaptcha-response"]'
-    );
-
-    if (recaptchaField && !String(recaptchaField.value || "").trim()) {
-      showPopup(
-        "error",
-        "Validation nécessaire",
-        ["Veuillez confirmer que vous n’êtes pas un robot."],
-        6500
-      );
+    if (messageInput.value.length > 10000) {
+      event.preventDefault();
+      markInvalid(messageInput);
+      showPopup("error", "Message trop long", ["Limitez votre message à 10 000 caractères."], 6500);
+      messageInput.focus();
       return;
     }
-
+    // Le navigateur envoie directement les champs en POST HTTPS au relais.
+    // Sa confirmation et son éventuelle vérification anti-spam ne sont pas simulées.
+    if (submitBtn.disabled) { event.preventDefault(); return; }
+    window.dispatchEvent(new Event("philosophal:contact-submitted"));
     setLoading(true);
-
-    try {
-      const formData = new FormData(form);
-      if (form.dataset.contactDelivery === "email") {
-        const offer=String(formData.get("offre")||formData.get("prestation")||"Demande de cours");
-        const body=`Adresse de réponse : ${formData.get("email")}\nOffre : ${offer}\n\n${formData.get("message")}`;
-        window.location.href="mailto:florianvallin@free.fr?subject="+encodeURIComponent("Philosophal — "+offer)+"&body="+encodeURIComponent(body);
-        showPopup("success","E-mail préparé",["Votre application de messagerie s’ouvre. Validez l’envoi de l’e-mail pour transmettre votre demande."],6500);
-        return;
-      }
-
-      const action = form.getAttribute("action");
-      const url = action && action.trim() !== "" ? action : "/";
-
-      const response = await fetch(url, {
-        method: "POST",
-        headers: { "Content-Type": "application/x-www-form-urlencoded" },
-        body: new URLSearchParams(formData).toString()
-      });
-
-      if (!response.ok) {
-        throw new Error("HTTP " + response.status);
-      }
-
-      form.reset();
-      clearAllInvalidStates();
-
-      showPopup(
-        "success",
-        "Message bien envoyé",
-        ["Merci pour votre message. Je vous répondrai dans les plus brefs délais."],
-        5000
-      );
-    } catch (error) {
-      console.error("Erreur lors de l’envoi du formulaire :", error);
-
-      showPopup(
-        "error",
-        "Envoi impossible",
-        ["Le message n’a pas pu être envoyé. Réessayez dans quelques instants ou contactez-moi directement par e-mail."],
-        7000
-      );
-    } finally {
-      setLoading(false);
-    }
   }
-
   form.addEventListener("submit", submitForm);
-
-  emailInput?.addEventListener("input", function () {
-    clearInvalidState(emailInput);
-    if (subjectInput) {
-      subjectInput.value = emailInput.value.trim()
-        ? "Contact " + emailInput.value.trim()
-        : "[%{siteName}] Nouveau message";
-    }
-  });
+  window.addEventListener("pageshow", () => setLoading(false));
+  const url = new URL(window.location.href);
+  if (url.searchParams.get("contact") === "envoye") {
+    url.searchParams.delete("contact");
+    window.history.replaceState(null, "", url.pathname + url.search + url.hash);
+    try { const pending = Number(sessionStorage.getItem("ph-contact-pending")); sessionStorage.removeItem("ph-contact-pending"); if (pending && Date.now() - pending < 3600000) window.dispatchEvent(new Event("philosophal:contact-confirmed")); } catch {}
+    showPopup("success", "Demande transmise", ["Merci pour votre message. Je vous répondrai dans les plus brefs délais."], 7000);
+  }
+  emailInput?.addEventListener("input", () => clearInvalidState(emailInput));
 
   prestationInput?.addEventListener("change", function () {
     clearInvalidState(prestationInput);

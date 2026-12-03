@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-10-25",
+  "asOf": "2026-12-03",
   "timezone": "Europe/Paris",
   "episodes": [
     {
@@ -7,6 +7,7 @@
       "id": "episode-1-empedocle",
       "title": "L’Amour et la Discorde",
       "available": true,
+      "plannedDate": "2026-10-19",
       "author": "Empédocle",
       "question": "Et si l’amour était une force qui fait tenir le monde ensemble ?",
       "description": "Chez Empédocle, l’Amour réunit et la Discorde sépare les quatre éléments : l’eau, la terre, l’air et le feu. Le monde se transforme au rythme de leur alternance. Une première façon de penser l’union et la séparation, à l’échelle du cosmos.",
@@ -38,8 +39,8 @@
       "number": 2,
       "id": "episode-2-androgyne",
       "title": "Le mythe de l’androgyne",
-      "plannedDate": "2026-10-25",
       "available": true,
+      "plannedDate": "2026-10-25",
       "author": "Platon · Le Banquet",
       "question": "Quand on tombe amoureux, cherche-t-on sa moitié ?",
       "description": "Dans Le Banquet, Aristophane raconte que les humains formaient autrefois des êtres doubles, que Zeus a séparés. Depuis, chacun recherche l’unité perdue. Ce récit donne une forme saisissante au désir de ne faire qu’un avec la personne aimée.",
@@ -86,14 +87,12 @@
       "number": 3,
       "id": "episode-3-bien",
       "title": "Aimer, une attirance vers le bien",
-      "plannedDate": "2026-10-27",
       "available": false
     },
     {
       "number": 4,
       "id": "episode-4",
       "title": "L’amour, entre manque et fécondité",
-      "plannedDate": "2026-10-29",
       "available": false
     }
   ]

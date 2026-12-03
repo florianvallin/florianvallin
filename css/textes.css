@@ -6311,7 +6311,7 @@ body[data-catalog-section="autres"] .texts-filters { grid-template-columns:repea
   top:-38px;
   width:390px;
   height:430px;
-  background:url('../images/socrate-hero-buste.png') right top / contain no-repeat;
+  background:url('../images/socrate-hero-buste.webp') right top / contain no-repeat;
   opacity:.20;
   -webkit-mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.28) 18%,#000 52%);
   mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.28) 18%,#000 52%);

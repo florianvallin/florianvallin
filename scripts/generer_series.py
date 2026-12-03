@@ -15,7 +15,7 @@ import argparse
 from series_calendar import paris_day, public_episode
 
 ROOT = Path(__file__).resolve().parents[1]
-RELEASE = '20261025-v54.8'
+RELEASE = '20261203-v54.21'
 SERIES_URL = '/series/philosophie-de-l-amour/'
 parser = argparse.ArgumentParser(description='Générer les pages selon le jour de publication à Paris.')
 parser.add_argument('--as-of', help='Date/instant simulé, uniquement vers un répertoire de test.')
@@ -94,6 +94,7 @@ def page(title, description, url, content, schema):
   <script src="/js/site-theme.js?v=20261022-v39"></script>
   <script src="/js/private-access.js?v={RELEASE}"></script>
   <script type="application/ld+json">{json.dumps(schema, ensure_ascii=False).replace('<', r'\u003c')}</script>
+<script src="/js/analytics.js?v=20261203-v54.21" defer></script>
 </head>
 <body id="top" class="series-page" data-series-calendar data-series-as-of="{TODAY.isoformat()}">
   <a class="series-skip" href="#contenu">Aller au contenu</a>
@@ -126,8 +127,7 @@ def episode(ep):
     n = ep['number']
     planned = ep.get('plannedDate', '')
     if not ep['available']:
-        human_date = f'{planned[8:10]}/{planned[5:7]}/{planned[:4]}'
-        return f'''<li><article id="{E(ep['id'])}" class="series-episode series-episode--scheduled" aria-labelledby="titre-{E(ep['id'])}" data-release-date="{E(planned)}"><div class="episode-visual"><span class="episode-number" aria-hidden="true">{n:02}</span><svg class="episode-motif" viewBox="0 0 180 160" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><circle cx="90" cy="78" r="42"/><path d="M90 48v30l20 12"/><path d="M35 142h110" opacity=".25"/></svg></div><div class="episode-content"><p class="episode-meta">Épisode {n:02} · À venir</p><h3 id="titre-{E(ep['id'])}">{E(ep['title'])}</h3><p class="episode-planned">À découvrir le <time datetime="{E(planned)}">{human_date}</time></p></div></article></li>'''
+        return f'''<li><article id="{E(ep['id'])}" class="series-episode series-episode--scheduled" aria-labelledby="titre-{E(ep['id'])}"><div class="episode-visual"><span class="episode-number" aria-hidden="true">{n:02}</span><svg class="episode-motif" viewBox="0 0 180 160" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><circle cx="90" cy="78" r="42"/><path d="M90 48v30l20 12"/><path d="M35 142h110" opacity=".25"/></svg></div><div class="episode-content"><p class="episode-meta">Épisode {n:02} · À venir</p><h3 id="titre-{E(ep['id'])}">{E(ep['title'])}</h3></div></article></li>'''
     date_note = (f'<p class="episode-planned">Disponible depuis le <time datetime="{E(planned)}">{planned[8:10]}/{planned[5:7]}/{planned[:4]}</time></p>' if planned else '')
     if ep.get('announcedOnly'):
         return f'''<li><article id="{E(ep['id'])}" class="series-episode series-episode--announced" aria-labelledby="titre-{E(ep['id'])}"><div class="episode-visual"><span class="episode-number" aria-hidden="true">{n:02}</span></div><div class="episode-content"><p class="episode-meta">Épisode {n:02}</p><h3 id="titre-{E(ep['id'])}">{E(ep['title'])}</h3>{date_note}</div></article></li>'''

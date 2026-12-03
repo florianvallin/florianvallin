@@ -23,3 +23,11 @@ assert(!fs.existsSync(path.join(root,'textes/comparer')),'comparateur retiré du
 assert(index.includes('nav-contact-link'),'couleur du contact indépendante de la position du lien');
 const publicData={window:{}};vm.createContext(publicData);vm.runInContext(fs.readFileSync(path.join(root,'mediatheque/data-public.js'),'utf8'),publicData);assert(!publicData.window.FV_MEDIATHEQUE_DATA.resources.some(x=>['livre','manuel','cours','cours-video','mindmap'].includes(x.kind)),'catalogue public sans ressources personnelles');
 console.log('Tests publics validés.');
+// Le contact doit fonctionner comme un vrai formulaire POST sans client de messagerie.
+const contactMarkup=index.match(/<form\b[^>]*\bid="contact-form"[^>]*>[\s\S]*?<\/form>/)?.[0]||'';
+assert(contactMarkup.includes('method="POST"')&&contactMarkup.includes('action="https://formsubmit.co/florianvallin@free.fr"'),'destination HTTPS du contact');
+assert(['email','prestation','offre','offre_choisie','message','_honey','_next'].every(key=>contactMarkup.includes(`name="${key}"`)),'champs de contact transmis au relais');
+assert(contactMarkup.includes('Envoyer le message')&&!contactMarkup.includes('Préparer l’e-mail'),'libellé envoi direct');
+const contactScript=fs.readFileSync(path.join(root,'js/contact-form.js'),'utf8');
+assert(!contactScript.includes('mailto:')&&contactScript.includes('function submitForm(event)'),'envoi natif, sans ouverture de la messagerie');
+assert(!contactMarkup.includes('name="_captcha"'),'protection anti-spam du relais conservée');
