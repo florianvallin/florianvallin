@@ -1,5 +1,5 @@
 /**
- * Formulaire de contact (FormSubmit)
+ * Formulaire de contact (Formspree)
  * Validation personnalisée + notifications flottantes accessibles.
  */
 document.addEventListener("DOMContentLoaded", function () {
@@ -188,20 +188,17 @@ document.addEventListener("DOMContentLoaded", function () {
       messageInput.focus();
       return;
     }
-    const data = Object.fromEntries(new FormData(form));
-    if (data._honey) {
+    const body = new FormData(form);
+    if (body.get("_gotcha")) {
       setStatus("Le formulaire n’a pas pu être envoyé. Vérifiez les champs.", "error");
       return;
     }
-    delete data._next;
-    // Encodage standard des formulaires : évite le précontrôle CORS du JSON.
-    const body = new URLSearchParams(data);
     const endpoint = new URL(form.action);
-    if (endpoint.origin !== "https://formsubmit.co") {
+    if (endpoint.origin !== "https://formspree.io" || endpoint.pathname !== "/f/xrpkzewr" || endpoint.search || endpoint.hash) {
       setStatus("Le service de contact est indisponible.", "error");
+      errorAlert?.classList.remove("hidden");
       return;
     }
-    endpoint.pathname = "/ajax" + endpoint.pathname;
     sending = true;
     setLoading(true);
     setStatus("Transmission de votre message…", "pending");
@@ -214,13 +211,13 @@ document.addEventListener("DOMContentLoaded", function () {
         const response = await fetch(endpoint.href, {
           method: "POST",
           headers: { "Accept": "application/json" },
-          body, credentials: "omit", signal: controller.signal,
+          body, credentials: "omit", signal: controller.signal, redirect: "error",
           referrerPolicy: "strict-origin-when-cross-origin"
         });
         if (!response.ok) throw new Error("HTTP " + response.status);
         let result;
         try { result = await response.json(); } catch (_) { throw new Error("Réponse non JSON"); }
-        if (!(result?.success === true || result?.success === "true")) throw new Error("Refus du relais");
+        if (!result || typeof result !== "object" || result.ok === false || result.error || result.errors?.length || result.success === false) throw new Error("Refus du relais");
       };
       await Promise.race([request(), new Promise((_, reject) => {
         timer = window.setTimeout(() => { reject(new Error("Timeout")); controller.abort(); }, 15000);
@@ -228,13 +225,14 @@ document.addEventListener("DOMContentLoaded", function () {
       confirmed = true;
       // Ne comptabiliser que l’acceptation explicite du relais, jamais un clic ou une URL.
       window.dispatchEvent(new Event("philosophal:contact-confirmed"));
-      setStatus("Votre demande a bien été transmise au service de messagerie. Merci !", "success");
+      setStatus("Votre demande a bien été enregistrée. Merci !", "success");
       if (submitText) submitText.textContent = "Message transmis";
     } catch (error) {
       // Ne journaliser ni le contenu du formulaire ni la réponse brute du relais.
       const reason = error?.message === "Timeout" ? "délai dépassé" : error?.message === "Refus du relais" ? "refus du relais" : /^HTTP \d{3}$/.test(error?.message || "") ? error.message : error?.message === "Réponse non JSON" ? "réponse non JSON" : "erreur réseau ou CORS";
       console.warn("[Philosophal contact] " + reason);
-      setStatus(reason === "refus du relais" ? "Le service a refusé la demande. Votre message est conservé." : "Envoi non confirmé. Votre message est conservé. Vérifiez avant de réessayer.", "error");
+      const message = reason === "HTTP 429" ? "Le service de contact a atteint sa limite d’envoi. Réessayez plus tard ou contactez-moi par e-mail." : reason === "refus du relais" || /^HTTP 4\d\d$/.test(reason) ? "Le service n’a pas accepté votre demande. Votre message est conservé. Vous pouvez me contacter par e-mail." : "Envoi non confirmé. Votre message est conservé. Il a peut-être déjà été transmis ; évitez de le renvoyer immédiatement.";
+      setStatus(message, "error");
       errorAlert?.classList.remove("hidden");
       if (submitText) submitText.textContent = "Réessayer";
     } finally {

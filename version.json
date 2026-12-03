@@ -1,5 +1,5 @@
 {
-  "version": "54.25",
+  "version": "54.26",
   "date": "2026-12-03",
-  "description": "Boussoles biblique et mythologique simplifiées ; diagnostic Umami."
+  "description": "Migration du formulaire de contact vers Formspree ; consentement et statistiques Umami conservés."
 }
