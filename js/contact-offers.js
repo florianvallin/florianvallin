@@ -20,7 +20,7 @@
       if (item) service.value = item[0];
       summary.textContent = item ? `${item[1]} — ${item[2]}` : '';
       summary.hidden = !item;
-      const template = item ? `Bonjour,\n\nJe souhaite en savoir plus sur l’offre « ${item[1]} ».\n\nMon niveau :\nMon objectif ou mes difficultés :\nMes disponibilités :\n\nMerci !` : '';
+      const template = item ? 'Bonjour,\n\nJe souhaite en savoir plus.' : '';
       // Une nouvelle sélection ne remplace jamais un message déjà personnalisé.
       if (!message.value.trim() || message.value === lastTemplate) message.value = template;
       lastTemplate = template;

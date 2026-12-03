@@ -2629,3 +2629,6 @@ body.site-search-open { overflow:hidden; }
 .contact-send-status[data-state="error"] { color: #9f1239; background: rgba(244,63,94,.07); }
 :root[data-site-theme="dark"] .contact-send-status[data-state="success"] { color: #86efac; }
 :root[data-site-theme="dark"] .contact-send-status[data-state="error"] { color: #fda4af; }
+
+/* V54.24 : un seul encadré d’erreur, puis une alternative discrète. */
+#contact-error-alert { background: transparent; border: 0; color: inherit; margin: 8px 0 0; padding: 0 2px; }

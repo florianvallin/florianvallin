@@ -8,7 +8,7 @@ const doc={readyState:'complete',handlers:{},getElementById:id=>id==='contact-fo
 const location={href:'https://philosophal.fr/?offre=express#contact',get search(){return new URL(this.href).search}},scope={document:doc,location,history:{replaceState(a,b,url){location.href=new URL(url,location.href).href}},URL,URLSearchParams,matchMedia:()=>({matches:false}),setTimeout:fn=>fn()};vm.createContext(scope);vm.runInContext(fs.readFileSync(path.join(root,'js/contact-offers.js'),'utf8'),scope);
 assert(fields.get('[data-contact-offer]').value==='express','offre Express préremplie par son lien');
 assert(fields.get('#prestation').value==='Philosophie','prestation associée à l’offre');
-assert(fields.get('#message').value.includes('Pack Express'),'message initial associé au pack');
+assert(fields.get('#message').value==='Bonjour,\n\nJe souhaite en savoir plus.','message prérempli court et sans répétition de l’offre');
 fields.get('#message').value='Message rédigé par le visiteur';fields.get('[data-contact-offer]').value='excellence';fields.get('[data-contact-offer]').listeners.change();
 assert(fields.get('#message').value==='Message rédigé par le visiteur','message personnel conservé');
 assert(fields.get('[name="offre"]').value.includes('320'),'offre transmise mise à jour');

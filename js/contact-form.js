@@ -194,6 +194,8 @@ document.addEventListener("DOMContentLoaded", function () {
       return;
     }
     delete data._next;
+    // Encodage standard des formulaires : évite le précontrôle CORS du JSON.
+    const body = new URLSearchParams(data);
     const endpoint = new URL(form.action);
     if (endpoint.origin !== "https://formsubmit.co") {
       setStatus("Le service de contact est indisponible.", "error");
@@ -211,12 +213,14 @@ document.addEventListener("DOMContentLoaded", function () {
       const request = async () => {
         const response = await fetch(endpoint.href, {
           method: "POST",
-          headers: { "Content-Type": "application/json", "Accept": "application/json" },
-          body: JSON.stringify(data), credentials: "omit", signal: controller.signal,
+          headers: { "Accept": "application/json" },
+          body, credentials: "omit", signal: controller.signal,
           referrerPolicy: "strict-origin-when-cross-origin"
         });
-        const result = await response.json();
-        if (!response.ok || !(result.success === true || result.success === "true")) throw new Error("Unconfirmed");
+        if (!response.ok) throw new Error("HTTP " + response.status);
+        let result;
+        try { result = await response.json(); } catch (_) { throw new Error("Réponse non JSON"); }
+        if (!(result?.success === true || result?.success === "true")) throw new Error("Refus du relais");
       };
       await Promise.race([request(), new Promise((_, reject) => {
         timer = window.setTimeout(() => { reject(new Error("Timeout")); controller.abort(); }, 15000);
@@ -227,9 +231,12 @@ document.addEventListener("DOMContentLoaded", function () {
       setStatus("Votre demande a bien été transmise au service de messagerie. Merci !", "success");
       if (submitText) submitText.textContent = "Message transmis";
     } catch (error) {
-      setStatus("L’envoi n’a pas pu être confirmé. Votre message est conservé. Il a peut-être déjà été transmis ; évitez de le renvoyer immédiatement. Vous pouvez me contacter directement par e-mail.", "error");
+      // Ne journaliser ni le contenu du formulaire ni la réponse brute du relais.
+      const reason = error?.message === "Timeout" ? "délai dépassé" : error?.message === "Refus du relais" ? "refus du relais" : /^HTTP \d{3}$/.test(error?.message || "") ? error.message : error?.message === "Réponse non JSON" ? "réponse non JSON" : "erreur réseau ou CORS";
+      console.warn("[Philosophal contact] " + reason);
+      setStatus(reason === "refus du relais" ? "Le service a refusé la demande. Votre message est conservé." : "Envoi non confirmé. Votre message est conservé. Vérifiez avant de réessayer.", "error");
       errorAlert?.classList.remove("hidden");
-      if (submitText) submitText.textContent = "Réessayer l’envoi";
+      if (submitText) submitText.textContent = "Réessayer";
     } finally {
       window.clearTimeout(timer);
       sending = false;

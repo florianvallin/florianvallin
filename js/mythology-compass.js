@@ -222,77 +222,6 @@
     ],note:'Le cycle troyen comprend de nombreux personnages et branches collatérales ; cette vue vise seulement les repères indispensables.'}
   };
 
-  const PLACES = [
-    {name:'Mont Olympe',zone:'monde réel',kind:'Montagne · Grèce',summary:'Montagne réelle devenue dans l’imaginaire poétique la demeure privilégiée des dieux olympiens.',links:['Zeus','Olympiens','ordre divin']},
-    {name:'Delphes',zone:'monde réel',kind:'Sanctuaire · Phocide',summary:'Grand sanctuaire d’Apollon et lieu de consultation oraculaire, essentiel pour comprendre Œdipe et de nombreux récits tragiques.',links:['Apollon','oracle','Œdipe']},
-    {name:'Thèbes',zone:'monde réel',kind:'Cité · Béotie',summary:'Cité du cycle de Cadmos, Œdipe, Antigone, Étéocle et Polynice.',links:['Œdipe','Antigone','Sphinx']},
-    {name:'Mycènes',zone:'monde réel',kind:'Cité · Péloponnèse',summary:'Associée à Agamemnon et à la maison des Atrides dans une grande partie de la tradition.',links:['Agamemnon','Oreste','Atrides']},
-    {name:'Athènes',zone:'monde réel',kind:'Cité · Attique',summary:'Cité d’Athéna et de Thésée ; dans les Euménides, elle devient aussi le lieu du tribunal d’Oreste.',links:['Athéna','Thésée','Oreste']},
-    {name:'Crète · Cnossos',zone:'monde réel',kind:'Île · mer Égée',summary:'Espace associé à Minos, au Labyrinthe, au Minotaure, à Ariane et à Dédale.',links:['Minos','Minotaure','Dédale']},
-    {name:'Troie',zone:'monde réel',kind:'Asie Mineure · tradition épique',summary:'Cité assiégée par les Achéens dans le cycle troyen ; lieu central de l’Iliade.',links:['Hector','Paris','Achille']},
-    {name:'Ithaque',zone:'monde réel',kind:'Île · mer Ionienne',summary:'Royaume d’Ulysse et but de son long retour dans l’Odyssée.',links:['Ulysse','Pénélope','retour']},
-    {name:'Colchide',zone:'monde réel',kind:'Rive orientale de la mer Noire',summary:'Destination des Argonautes et terre de Médée dans la quête de la Toison d’or.',links:['Jason','Médée','Toison d’or']},
-    {name:'Hadès',zone:'espace mythique',kind:'Monde souterrain',summary:'Royaume des morts gouverné par Hadès et Perséphone ; Orphée y descend pour chercher Eurydice.',links:['Hadès','Perséphone','Orphée']},
-    {name:'Champs Élysées',zone:'espace mythique',kind:'Au-delà',summary:'Espace heureux de l’au-delà dont la représentation change selon les époques et les auteurs.',links:['mort','héros','au-delà']},
-    {name:'Ogygie',zone:'espace mythique',kind:'Île de Calypso',summary:'Île où Calypso retient Ulysse pendant une partie de son retour.',links:['Ulysse','Calypso','retour']},
-    {name:'Île des Sirènes',zone:'espace mythique',kind:'Espace du voyage d’Ulysse',summary:'Lieu indéterminé du récit homérique où le chant met à l’épreuve le désir et la maîtrise de soi.',links:['Ulysse','Sirènes','désir']},
-    {name:'Styx',zone:'espace mythique',kind:'Fleuve-frontière de l’au-delà',summary:'Fleuve associé au monde des morts et aux serments divins ; il matérialise une frontière qu’on ne franchit pas comme un simple cours d’eau.',links:['frontière','Hadès','serment']},
-    {name:'Tartare',zone:'espace mythique',kind:'Profondeur cosmique',summary:'Région très profonde du cosmos, distincte du séjour ordinaire des morts et associée à l’enfermement de puissances vaincues.',links:['Titans','châtiment','cosmos']}
-  ];
-
-  const ROUTES = [
-    {title:'Découvrir la mythologie grecque',subtitle:'5 étapes · les grands repères',intro:'Un parcours général qui passe de la naissance du monde à l’âge des héros puis aux grands cycles tragiques et épiques.',steps:[
-      ['Cosmogonie','Comprendre d’abord comment dieux et monde prennent place.','/textes/hesiode-cosmogonie-chaos-gaia-eros/'],
-      ['Prométhée','Voir comment la condition humaine se distingue de celle des dieux.','/textes/hesiode-promethee-vol-feu/'],
-      ['Œdipe','Entrer dans le rapport entre oracle, vérité et responsabilité.','/textes/sophocle-oedipe-verite-destin/'],
-      ['Guerre de Troie','Situer le grand cycle héroïque de l’Iliade.',''],
-      ['Ulysse et les Sirènes','Passer de la gloire guerrière à la ruse et à la maîtrise de soi.','/textes/homere-ulysse-sirenes-maitrise-desir/']
-    ]},
-    {title:'Destin, liberté, responsabilité',subtitle:'4 étapes · philosophie',intro:'Pour voir comment les récits mythiques mettent en scène la tension entre ce qui est annoncé et ce que les personnages choisissent.',steps:[
-      ['Œdipe','Le cas le plus net : fuir l’oracle contribue à son accomplissement.','/textes/sophocle-oedipe-verite-destin/'],
-      ['Achille','Le héros connaît deux destins possibles et choisit une gloire brève.',''],
-      ['Ulysse','La liberté prend la forme d’une organisation volontaire de la contrainte.','/textes/homere-ulysse-sirenes-maitrise-desir/'],
-      ['Icare','La puissance n’abolit pas la responsabilité devant la limite.','/textes/ovide-icare-voler-trop-haut/']
-    ]},
-    {title:'Technique : puissance et limite',subtitle:'4 étapes · philosophie',intro:'Un parcours particulièrement utile pour penser la technique au programme de philosophie.',steps:[
-      ['Prométhée','Le feu représente l’accroissement de la puissance humaine.','/textes/hesiode-promethee-vol-feu/'],
-      ['Dédale','La technique apparaît comme intelligence inventive et moyen d’évasion.','/textes/ovide-icare-voler-trop-haut/'],
-      ['Icare','Une puissance nouvelle exige une capacité de mesure.','/textes/ovide-icare-voler-trop-haut/'],
-      ['Le Labyrinthe','Une invention peut aussi produire l’enfermement auquel une autre invention doit répondre.','']
-    ]},
-    {title:'Hubris, faute et châtiment',subtitle:'4 étapes · mesure',intro:'Pour comprendre pourquoi la transgression de la limite est un motif si fréquent dans les récits antiques.',steps:[
-      ['Prométhée','La transgression touche au partage des pouvoirs entre dieux et humains.','/textes/hesiode-promethee-vol-feu/'],
-      ['Icare','Le dépassement de la mesure transforme la liberté en chute.','/textes/ovide-icare-voler-trop-haut/'],
-      ['Narcisse','L’enfermement dans son propre désir conduit à l’impossibilité de vivre.','/textes/ovide-narcisse-reflet-desir-identite/'],
-      ['Niobé / autres récits','Approfondir ensuite la logique de l’orgueil face aux dieux.','']
-    ]},
-    {title:'Ruse, intelligence et parole',subtitle:'4 étapes · HLP / philosophie',intro:'Des récits où l’intelligence passe moins par la force que par la parole, le détour et l’anticipation.',steps:[
-      ['Œdipe et le Sphinx','La réponse à une énigme libère une cité mais ne garantit pas la connaissance de soi.','/textes/sophocle-oedipe-verite-destin/'],
-      ['Ulysse','La mètis permet de survivre à ce que la force ne pourrait vaincre.','/textes/homere-ulysse-sirenes-maitrise-desir/'],
-      ['Ariane et le fil','Un dispositif simple rend praticable un espace conçu pour perdre celui qui y entre.',''],
-      ['Hermès','La ruse, le langage et la médiation deviennent des attributs divins.','']
-    ]},
-    {title:'Famille, pouvoir et violence',subtitle:'4 étapes · tragédie',intro:'Les grandes lignées tragiques permettent de suivre la manière dont une violence privée se transmet d’une génération à l’autre.',steps:[
-      ['Labdacides','Commencer par Laïos, Œdipe et la catastrophe de la vérité.','/textes/sophocle-oedipe-verite-destin/'],
-      ['Antigone','Passer du drame familial au conflit entre loi de la cité et devoir envers les morts.',''],
-      ['Atrides','Observer une seconde lignée structurée par le meurtre et la vengeance.',''],
-      ['Oreste','Voir comment le tribunal cherche à interrompre la répétition de la vengeance.','/textes/eschyle-oreste-tribunal-justice/']
-    ]},
-    {title:'Mort, perte et monde des morts',subtitle:'4 étapes · existence / art',intro:'Des récits qui donnent différentes formes au passage entre vivants et morts.',steps:[
-      ['Déméter et Perséphone','La disparition devient un cycle de séparation et de retour.',''],
-      ['Héraclès et Cerbère','Le héros franchit la frontière du monde infernal comme épreuve.',''],
-      ['Orphée et Eurydice','L’art semble abolir la frontière, mais seulement pour un instant.','/textes/ovide-orphee-eurydice-regard-interdit/'],
-      ['Achille','La gloire héroïque prend sens sur fond de mortalité assumée.','']
-    ]},
-    {title:'Mythes utiles en philosophie',subtitle:'5 étapes · références',intro:'Un itinéraire directement orienté vers des usages possibles dans une dissertation ou une explication de texte.',steps:[
-      ['Prométhée → Technique','Puissance, autonomie et responsabilité.','/textes/hesiode-promethee-vol-feu/'],
-      ['Œdipe → Vérité / Liberté','Connaissance de soi, ignorance et responsabilité.','/textes/sophocle-oedipe-verite-destin/'],
-      ['Ulysse → Liberté / Désir','Se contraindre pour ne pas devenir l’esclave d’un désir.','/textes/homere-ulysse-sirenes-maitrise-desir/'],
-      ['Oreste → Justice / État','Passage de la vengeance au jugement institutionnel.','/textes/eschyle-oreste-tribunal-justice/'],
-      ['Narcisse → Conscience / Désir','Confusion entre soi, image de soi et objet du désir.','/textes/ovide-narcisse-reflet-desir-identite/']
-    ]}
-  ];
-
   const TYPE_LABELS = {all:'Tous',primordial:'Primordiaux',titan:'Titans',dieu:'Dieux',heros:'Héros',mortel:'Mortels',creature:'Créatures'};
   const CYCLES = [...new Set(MYTHS.map(m => m.cycle))];
   const GENEALOGY_GUIDE = {
@@ -320,10 +249,6 @@
   const genealogyPanel = document.querySelector('[data-myth-genealogy-panel]');
   const genealogySearch = document.querySelector('[data-myth-genealogy-search-input]');
   const genealogySearchResults = document.querySelector('[data-myth-genealogy-search-results]');
-  const worldTabs = document.querySelector('[data-myth-world-tabs]');
-  const worldPanel = document.querySelector('[data-myth-world-panel]');
-  const routeSelector = document.querySelector('[data-myth-route-selector]');
-  const routeDetail = document.querySelector('[data-myth-route-detail]');
 
   const vocabDetail = document.querySelector('[data-myth-vocab-detail]');
   const vocabStarters = document.querySelector('[data-myth-vocab-starters]');
@@ -342,9 +267,6 @@
   let activePerson = 'Zeus';
   let activeGenealogy = 'origines';
   let genealogySearchHit = '';
-  let activeWorldView = 'cosmos';
-  let activePlace = 'Hadès';
-  let activeRoute = 0;
 
   const textOrDash = value => value && String(value).trim() ? value : '—';
   const letterOf = name => normalize(name).charAt(0).toUpperCase();
@@ -516,129 +438,6 @@
       : `<div class="myth-search-empty">Aucun nom trouvé dans les cinq généalogies.</div>`;
   }
 
-  function placeDetailHtml(p){
-    if (!p) return '';
-    const guide = PLACE_GUIDE[p.name] || {modern:p.zone,use:'',geo:null};
-    return `<div class="myth-place-detail-top"><span>${esc(p.kind)}</span><small>${esc(p.zone)}</small></div><h3>${esc(p.name)}</h3><p class="myth-place-summary">${esc(p.summary)}</p><div class="myth-place-guide"><section><span>Repère actuel</span><p>${esc(guide.modern)}</p></section><section><span>Pourquoi ce lieu compte</span><p>${esc(guide.use)}</p></section></div><div class="myth-place-tags">${p.links.map(x=>`<span>${esc(x)}</span>`).join('')}</div>`;
-  }
-
-  let leafletPromise = null;
-  let mythMap = null;
-  let mythMapMarkers = new Map();
-
-  function loadLeaflet(){
-    if (window.L) return Promise.resolve(window.L);
-    if (leafletPromise) return leafletPromise;
-    leafletPromise = new Promise((resolve,reject) => {
-      if (!document.querySelector('link[data-myth-leaflet-css]')) {
-        const link=document.createElement('link'); link.rel='stylesheet'; link.href='https://unpkg.com/leaflet@1.9.4/dist/leaflet.css'; link.dataset.mythLeafletCss=''; document.head.append(link);
-      }
-      const script=document.createElement('script'); script.src='https://unpkg.com/leaflet@1.9.4/dist/leaflet.js'; script.defer=true; script.onload=()=>resolve(window.L); script.onerror=reject; document.head.append(script);
-    });
-    return leafletPromise;
-  }
-
-  function destroyMythMap(){
-    if (mythMap){ try{ mythMap.remove(); }catch(_){} mythMap=null; }
-    mythMapMarkers = new Map();
-  }
-
-  function updateMapSelection(name, pan=true){
-    const real=PLACES.filter(p=>p.zone==='monde réel');
-    const selected=real.find(p=>p.name===name) || real[0];
-    activePlace=selected.name;
-    const detail=worldPanel.querySelector('[data-myth-place-detail]'); if(detail) detail.innerHTML=placeDetailHtml(selected);
-    worldPanel.querySelectorAll('[data-map-place]').forEach(b=>b.classList.toggle('is-active',b.dataset.mapPlace===activePlace));
-    mythMapMarkers.forEach((marker,key)=>{
-      const on=key===activePlace;
-      marker.setIcon(L.divIcon({className:'',html:`<span class="myth-leaflet-marker${on?' is-active':''}"><i></i></span>`,iconSize:[26,26],iconAnchor:[13,13],popupAnchor:[0,-11]}));
-    });
-    const guide=PLACE_GUIDE[activePlace]; if(pan && mythMap && guide?.geo) mythMap.flyTo(guide.geo, Math.max(mythMap.getZoom(),6), {duration:.5});
-  }
-
-  function initLeafletMap(real){
-    const el=worldPanel.querySelector('[data-myth-leaflet-map]');
-    const loading=worldPanel.querySelector('[data-myth-map-loading]');
-    if(!el) return;
-    loadLeaflet().then(Lib=>{
-      if(!document.body.contains(el)) return;
-      destroyMythMap();
-      const geo=PLACE_GUIDE[activePlace]?.geo || [38.6,24.3];
-      mythMap=Lib.map(el,{scrollWheelZoom:false,zoomControl:true,attributionControl:true}).setView(geo,5);
-      Lib.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'&copy; OpenStreetMap'}).addTo(mythMap);
-      const bounds=[];
-      real.forEach(p=>{
-        const coords=PLACE_GUIDE[p.name]?.geo; if(!coords) return; bounds.push(coords);
-        const marker=Lib.marker(coords,{icon:Lib.divIcon({className:'',html:`<span class="myth-leaflet-marker${p.name===activePlace?' is-active':''}"><i></i></span>`,iconSize:[26,26],iconAnchor:[13,13],popupAnchor:[0,-11]})}).addTo(mythMap);
-        marker.bindTooltip(p.name,{direction:'top',offset:[0,-10],className:'myth-leaflet-tooltip'});
-        marker.on('click',()=>updateMapSelection(p.name,false));
-        mythMapMarkers.set(p.name,marker);
-      });
-      if(bounds.length) mythMap.fitBounds(bounds,{padding:[26,26],maxZoom:6});
-      loading?.remove();
-      requestAnimationFrame(()=>mythMap?.invalidateSize());
-    }).catch(()=>{
-      if(loading) loading.innerHTML='<strong>Carte indisponible</strong><span>Les lieux restent accessibles dans la liste ci-dessous.</span>';
-    });
-  }
-
-  function renderMapView(){
-    const real = PLACES.filter(p => p.zone === 'monde réel');
-    if (!real.some(p=>p.name===activePlace)) activePlace='Athènes';
-    const selected = real.find(p=>p.name===activePlace) || real[0];
-    destroyMythMap();
-    worldPanel.innerHTML = `
-      <div class="myth-map-layout">
-        <div class="myth-map-card">
-          <div class="myth-map-card-head"><div><strong>Méditerranée &amp; mer Noire</strong><small>Carte interactive · principaux lieux des récits</small></div><span>${real.length} repères</span></div>
-          <div class="myth-leaflet-wrap"><div class="myth-leaflet-map" data-myth-leaflet-map></div><div class="myth-map-loading" data-myth-map-loading><span></span><strong>Chargement de la carte…</strong></div></div>
-          <div class="myth-map-place-list" aria-label="Choisir un lieu">${real.map(p=>`<button type="button" class="${p.name===activePlace?'is-active':''}" data-map-place="${esc(p.name)}"><span>${esc(p.name)}</span><small>${esc((PLACE_GUIDE[p.name]||{}).modern||p.kind)}</small></button>`).join('')}</div>
-          <p class="myth-map-note">Les points correspondent à des lieux réels ou à des régions antiques identifiables. La carte sert à comprendre la géographie des récits, pas à fixer les épisodes mythiques avec une précision historique qu’ils n’ont pas toujours.</p>
-        </div>
-        <article class="myth-place-detail" data-myth-place-detail>${placeDetailHtml(selected)}</article>
-      </div>`;
-    initLeafletMap(real);
-  }
-
-  function renderCosmosView(){
-    destroyMythMap();
-    const mythical = PLACES.filter(p => p.zone === 'espace mythique');
-    if (!mythical.some(p=>p.name===activePlace)) activePlace='Hadès';
-    const selected=mythical.find(p=>p.name===activePlace)||mythical[0];
-    const item = (name,tag='') => {
-      const p=mythical.find(x=>x.name===name);
-      return p ? `<button type="button" class="myth-cosmos-place${p.name===activePlace?' is-active':''}" data-place="${esc(p.name)}"><span class="myth-cosmos-place-dot" aria-hidden="true"></span><span><strong>${esc(p.name)}</strong><small>${esc(tag || p.kind)}</small></span><i aria-hidden="true">→</i></button>`:'';
-    };
-    worldPanel.innerHTML = `
-      <div class="myth-map-layout myth-cosmos-layout">
-        <div class="myth-cosmos-card">
-          <div class="myth-cosmos-head"><div><span>Lire l’espace comme une structure</span><strong>Du monde des dieux aux profondeurs</strong></div><small>Schéma de repérage · pas une carte géographique</small></div>
-          <div class="myth-cosmos-axis" aria-hidden="true"><span></span></div>
-          <section class="myth-cosmos-zone myth-cosmos-zone--divine"><div class="myth-cosmos-zone-label"><span>01</span><div><strong>Ordre divin</strong><small>Au-dessus du monde humain</small></div></div><div class="myth-cosmos-zone-body"><div class="myth-cosmos-concept"><span>Olympe poétique</span><p>Le massif existe réellement, mais dans le récit l’Olympe fonctionne surtout comme le lieu symbolique de l’assemblée et de l’ordre des dieux.</p></div></div></section>
-          <section class="myth-cosmos-zone myth-cosmos-zone--margin"><div class="myth-cosmos-zone-label"><span>02</span><div><strong>Marges du monde habité</strong><small>Voyage · épreuve · suspension du retour</small></div></div><div class="myth-cosmos-zone-body myth-cosmos-zone-body--places">${item('Ogygie','île hors du temps ordinaire')}${item('Île des Sirènes','seuil dangereux du voyage')}</div></section>
-          <section class="myth-cosmos-zone myth-cosmos-zone--threshold"><div class="myth-cosmos-zone-label"><span>03</span><div><strong>Seuil des morts</strong><small>La frontière qu’un vivant franchit exceptionnellement</small></div></div><div class="myth-cosmos-zone-body myth-cosmos-zone-body--places">${item('Styx','fleuve-frontière')}</div></section>
-          <section class="myth-cosmos-zone myth-cosmos-zone--under"><div class="myth-cosmos-zone-label"><span>04</span><div><strong>Monde d’en bas</strong><small>Morts · jugement · châtiment · séjour heureux</small></div></div><div class="myth-cosmos-zone-body myth-cosmos-zone-body--places">${item('Hadès','séjour des morts')}${item('Champs Élysées','au-delà heureux')}${item('Tartare','profondeur et enfermement')}</div></section>
-          <p class="myth-cosmos-note"><strong>À retenir :</strong> ces espaces ne forment pas une géographie parfaitement stable. Homère, Hésiode, les tragiques et les auteurs plus tardifs n’en donnent pas toujours la même organisation.</p>
-        </div>
-        <article class="myth-place-detail myth-place-detail--cosmos">${placeDetailHtml(selected)}</article>
-      </div>`;
-  }
-
-  function renderWorld(){
-    worldTabs.querySelectorAll('[data-world-view]').forEach(b => { const on=b.dataset.worldView===activeWorldView; b.classList.toggle('is-active',on); b.setAttribute('aria-selected',String(on)); });
-    if (activeWorldView === 'cosmos') renderCosmosView(); else renderMapView();
-  }
-
-  function renderRouteSelector(){
-    routeSelector.innerHTML = ROUTES.map((r,i)=>`<button type="button" class="myth-route-choice${i===activeRoute?' is-active':''}" data-route="${i}"><span>${String(i+1).padStart(2,'0')}</span><div><strong>${esc(r.title)}</strong><small>${esc(r.subtitle)}</small></div></button>`).join('');
-  }
-
-  function renderRouteDetail(){
-    const r=ROUTES[activeRoute]||ROUTES[0];
-    routeDetail.innerHTML=`<div class="myth-route-overview"><div class="myth-route-overview-copy"><span>Parcours ${String(activeRoute+1).padStart(2,'0')}</span><h3>${esc(r.title)}</h3><p>${esc(r.intro)}</p><small>${esc(r.subtitle)}</small></div><div class="myth-route-sequence" aria-label="Étapes du parcours">${r.steps.map((s,i)=>`<article class="myth-route-sequence-step"><span class="myth-route-sequence-num">${String(i+1).padStart(2,'0')}</span><div><strong>${esc(s[0])}</strong><p>${esc(s[1])}</p>${s[2]?`<a href="${esc(s[2])}">Lire la fiche <span aria-hidden="true">→</span></a>`:'<small>Repère à retrouver dans la boussole</small>'}</div></article>`).join('')}</div></div>`;
-    renderRouteSelector();
-  }
-
   function renderVocab(term=activeVocab){
     if(!vocabDetail) return;
     const v=VOCAB.find(x=>normalize(x.term)===normalize(term));
@@ -653,9 +452,7 @@
     ...VOCAB.map(v => ({type:'Vocabulaire',title:v.term,meta:`${v.category} · dictionnaire mythologique`,search:[v.term,v.category,v.definition,v.nuance,v.example].join(' '),action:'vocab',id:v.term})),
     ...MYTHS.map(m => ({type:'Mythe',title:m.title,meta:`${m.cycle} · ${m.themes.join(' · ')}`,search:[m.title,m.cycle,m.summary,m.source,m.people.join(' '),m.themes.join(' ')].join(' '),action:'myth',id:m.id})),
     ...PEOPLE.map(p => ({type:'Figure',title:p.name,meta:`${TYPE_LABELS[p.type] || p.type} · ${p.myths}`,search:[p.name,p.type,p.description,p.relations,p.myths,p.themes].join(' '),action:'person',id:p.name})),
-    ...PLACES.map(p => ({type:'Lieu',title:p.name,meta:`${p.kind} · ${p.zone}`,search:[p.name,p.zone,p.kind,p.summary,p.links.join(' ')].join(' '),action:'place',id:p.name})),
     ...Object.entries(GENEALOGIES).map(([key,g])=>({type:'Lignée',title:g.label,meta:g.title,search:[g.label,g.title,g.intro,g.note,...g.generations.flat(2)].join(' '),action:'genealogy',id:key})),
-    ...ROUTES.map((r,i) => ({type:'Parcours',title:r.title,meta:r.subtitle,search:[r.title,r.subtitle,r.intro,...r.steps.flat()].join(' '),action:'route',id:String(i)}))
   ].map(item => ({...item,norm:normalize(item.search)}));
 
   function renderGlobalSearch(){
@@ -683,20 +480,12 @@
     activePersonType='all'; activePersonLetter='all'; if(personSearch)personSearch.value=''; activePerson=p.name; renderPeople();
     if(scroll) showSection('personnages');
   }
-  function openPlace(name,scroll=false){
-    const p=PLACES.find(x=>x.name===name); if(!p)return;
-    activePlace=p.name; activeWorldView=p.zone==='espace mythique'?'cosmos':'map'; renderWorld();
-    if(scroll)showSection('monde');
-  }
-  function openRoute(index,scroll=false){ activeRoute=Math.max(0,Math.min(ROUTES.length-1,Number(index)||0)); renderRouteDetail(); if(scroll)showSection('parcours'); }
   function openGenealogy(key,scroll=false,hit=''){ if(!GENEALOGIES[key])return;activeGenealogy=key;genealogySearchHit=hit;renderGenealogy();if(scroll)showSection('genealogies'); }
 
   function followSearchResult(action,id){
     globalResults.hidden=true;
     if(action==='myth')openMyth(id,true);
     else if(action==='person')openPerson(id,true);
-    else if(action==='place')openPlace(id,true);
-    else if(action==='route')openRoute(id,true);
     else if(action==='genealogy')openGenealogy(id,true);
     else if(action==='vocab'){ activeVocab=id; if(globalSearch) globalSearch.value=id; if(globalClear) globalClear.hidden=false; renderVocab(id); globalResults.hidden=true; showSection('myth-search-title'); }
   }
@@ -744,10 +533,7 @@
   genealogySearch?.addEventListener('keydown',e=>{if(e.key==='Escape'){genealogySearch.value='';genealogySearchHit='';renderGenealogySearch();renderGenealogy();genealogySearch.blur();}});
   genealogySearchResults?.addEventListener('click',e=>{const b=e.target.closest('[data-genealogy-result]');if(!b)return;genealogySearch.value=b.dataset.genealogyName;genealogySearchResults.hidden=true;openGenealogy(b.dataset.genealogyResult,true,b.dataset.genealogyName);});
 
-  worldTabs?.addEventListener('click',e=>{const b=e.target.closest('[data-world-view]');if(!b)return;activeWorldView=b.dataset.worldView;activePlace=activeWorldView==='map'?'Athènes':'Hadès';renderWorld();});
-  worldPanel?.addEventListener('click',e=>{ const mapButton=e.target.closest('[data-map-place]'); if(mapButton){ updateMapSelection(mapButton.dataset.mapPlace,true); return; } const b=e.target.closest('[data-place]'); if(!b)return; activePlace=b.dataset.place; renderWorld(); });
 
-  routeSelector?.addEventListener('click',e=>{const b=e.target.closest('[data-route]');if(!b)return;activeRoute=Number(b.dataset.route);renderRouteDetail();});
   vocabStarters?.addEventListener('click',e=>{const b=e.target.closest('[data-myth-vocab-starter]');if(!b)return;activeVocab=b.dataset.mythVocabStarter;if(globalSearch){globalSearch.value=activeVocab;globalClear.hidden=false;}renderVocab(activeVocab);globalResults.hidden=true;});
   vocabDetail?.addEventListener('click',e=>{const b=e.target.closest('[data-vocab-related]');if(!b)return;activeVocab=b.dataset.vocabRelated;if(globalSearch){globalSearch.value=activeVocab;globalClear.hidden=false;}renderVocab(activeVocab);});
   globalSearch?.addEventListener('input',renderGlobalSearch);
@@ -759,8 +545,6 @@
   renderMythBrowser();
   renderPeople();
   renderGenealogy();
-  renderWorld();
-  renderRouteDetail();
 })();
 
 /* Ressources — accordéons avec ouverture / fermeture douce */

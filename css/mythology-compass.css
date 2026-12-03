@@ -883,3 +883,10 @@ html{scroll-behavior:smooth;scroll-padding-top:86px}
 .myth-resource-group>.myth-resource-content{will-change:height,opacity;transition:opacity .28s ease}
 .myth-resource-group.is-animating>.myth-resource-content{overflow:hidden}
 @media (prefers-reduced-motion:reduce){.myth-resource-group>.myth-resource-content{transition:none}}
+
+/* Boussole : navigation simplifiée. */
+.mythology-compass-page .myth-compass-jump:not(.is-condensed){grid-template-columns:repeat(4,minmax(0,1fr)) !important;max-width:760px !important;}
+.mythology-compass-page .myth-compass-jump:not(.is-condensed)>a{grid-template-rows:1fr !important;grid-column:auto !important;}
+.mythology-compass-page .myth-compass-jump:not(.is-condensed) strong{align-self:center !important;font-size:12px !important;}
+@media(max-width:700px){.mythology-compass-page .myth-compass-jump:not(.is-condensed){grid-template-columns:repeat(2,minmax(0,1fr)) !important;}}
+@media(max-width:360px){.mythology-compass-page .myth-compass-jump:not(.is-condensed){grid-template-columns:1fr !important;}}
